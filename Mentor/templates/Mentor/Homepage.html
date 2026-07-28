@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mentor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+        }
+
+        .card-dashboard {
+            transition: 0.3s;
+            border-radius: 15px;
+        }
+
+        .card-dashboard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔷 NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'Mentor:HomePage' %}">🎓 Mentor Panel</a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:HomePage' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:mentor_profile' %}">Profile</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:career_list' %}">Career List</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:UserList' %}">Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:view_request' %}">Requests</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:edit_profile' %}">Edit Profile</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:change_password' %}">Change Password</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Mentor:Logout' %}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- 🔷 DASHBOARD CONTENT -->
+    <div class="container mt-5">
+
+        <div class="text-center mb-5">
+            <h2>Welcome, {{ request.session.mname }} 👋</h2>
+            <p class="text-muted">Manage your mentorship activities efficiently.</p>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <div class="card card-dashboard p-4 text-center shadow">
+                    <h5>👥 Manage Users</h5>
+                    <p>View and manage registered users.</p>
+                    <a href="{% url 'Mentor:UserList' %}" class="btn btn-primary btn-sm">Go</a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card card-dashboard p-4 text-center shadow">
+                    <h5>📚 Career List</h5>
+                    <p>View and manage available careers.</p>
+                    <a href="{% url 'Mentor:career_list' %}" class="btn btn-success btn-sm">Go</a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card card-dashboard p-4 text-center shadow">
+                    <h5>📝 Requests</h5>
+                    <p>Approve or reject mentorship requests.</p>
+                    <a href="{% url 'Mentor:view_request' %}" class="btn btn-warning btn-sm">View</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

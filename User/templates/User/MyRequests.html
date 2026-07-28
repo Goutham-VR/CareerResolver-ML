@@ -1,0 +1,99 @@
+{% extends 'User/Head.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests</title>
+
+    <!-- Bootstrap CDN -->
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+    <!-- Custom Style -->
+    <style>
+        body {
+            background: linear-gradient(to right, #eef2f3, #dfe9f3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            border-radius: 15px;
+        }
+
+        .table thead {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .status-pending {
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .status-approved {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        
+        <h2 class="text-center mb-4 text-primary">My Requests</h2>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+                
+                <thead>
+                    <tr>
+                        <th>Mentor Name</th>
+                        <th>Message</th>
+                        <th>Response</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for req in list %}
+                    <tr>
+                        <td class="fw-semibold">{{ req.mentor_id.mentor_name }}</td>
+
+                        <td>{{ req.request_message }}</td>
+
+                        <td>{% if req.request_reply %}{{ req.request_reply }}{% else %}No Reply Yet{% endif %}</td>
+
+                        <td>
+                            {% if req.request_status == "Pending" %}
+                                <span class="status-pending">Pending</span>
+                            {% elif req.request_status == "Approved" %}
+                                <span class="status-approved">Approved</span>
+                            {% else %}
+                                <span class="status-rejected">Rejected</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ req.request_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

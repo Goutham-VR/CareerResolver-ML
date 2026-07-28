@@ -1,0 +1,194 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4f7fb;
+    }
+
+    .career-container {
+        padding: 30px;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 25px;
+    }
+
+    .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-input, .form-textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .form-textarea {
+        height: 80px;
+        resize: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+        border-color: #e67e22;
+        outline: none;
+        box-shadow: 0 0 5px rgba(230, 126, 34, 0.3);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #e67e22;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #d35400;
+    }
+
+    .career-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .career-table th {
+        background: #e67e22;
+        color: white;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .career-table td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+
+    .career-table tr:hover {
+        background: #f9f9f9;
+    }
+
+    .delete-btn {
+        padding: 5px 10px;
+        background: #e74c3c;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .delete-btn:hover {
+        opacity: 0.85;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 15px;
+        color: #777;
+    }
+
+    @media(max-width: 768px) {
+        .career-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="career-container">
+
+    <!-- Add Career Form -->
+    <div class="card">
+        <div class="card-title">🎯 Add Career</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text" name="career_title" class="form-input" placeholder="Career Title" required>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="career_domain" class="form-input" placeholder="Career Domain (e.g. IT)" required>
+            </div>
+
+            <div class="form-group">
+                <textarea name="career_description" class="form-textarea" placeholder="Career Description" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <input type="number" name="career_salary_min" class="form-input" placeholder="Minimum Salary" required>
+            </div>
+
+            <div class="form-group">
+                <input type="number" name="career_salary_max" class="form-input" placeholder="Maximum Salary" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Add Career</button>
+        </form>
+    </div>
+
+    <!-- Career List -->
+    <div class="card">
+        <div class="card-title">📋 Career List</div>
+
+        <table class="career-table">
+            <tr>
+                <th>Title</th>
+                <th>Domain</th>
+                <th>Description</th>
+                <th>Salary Range</th>
+                <th>Action</th>
+            </tr>
+
+            {% if careers %}
+                {% for c in careers %}
+                <tr>
+                    <td>{{ c.career_title }}</td>
+                    <td>{{ c.career_domain }}</td>
+                    <td>{{ c.career_description|truncatewords:10 }}</td>
+                    <td>₹ {{ c.career_salary_min }} - ₹ {{ c.career_salary_max }}</td>
+                    <td>
+                        <a href="{% url 'Admin:deleteCareer' c.id %}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="no-data">🚫 No careers added</td>
+                </tr>
+            {% endif %}
+        </table>
+
+    </div>
+
+</div>
+
+{% if message %}
+<script>
+    alert("{{ message }}");
+    window.location.href = "{% url 'Admin:Career' %}";
+</script>
+{% endif %}
+
+{% endblock %}

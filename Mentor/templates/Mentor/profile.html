@@ -1,0 +1,20 @@
+{% extends 'Mentor/Head.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h3>👤 Mentor Profile</h3>
+        <hr>
+
+        <p><strong>Name:</strong> {{ mentor.mentor_name }}</p>
+        <p><strong>Email:</strong> {{ mentor.mentor_email }}</p>
+        <p><strong>Experience:</strong> {{ mentor.mentor_experience }} Years</p>
+        <p><strong>Specialization:</strong> {{ mentor.mentor_specialization }}</p>
+        <p><strong>Status:</strong> {{ mentor.mentor_status }}</p>
+
+        <a href="{% url 'Mentor:edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+        <a href="{% url 'Mentor:change_password' %}" class="btn btn-warning">Change Password</a>
+    </div>
+</div>
+
+{% endblock %}

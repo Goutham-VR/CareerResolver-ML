@@ -1,0 +1,313 @@
+{% extends 'User/Head.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <!-- Page Header -->
+    <div class="welcome-card slide-in-up">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="welcome-title">
+                    <i class="fas fa-edit me-3"></i>Edit Profile
+                </h1>
+                <p class="text-muted">
+                    Update your personal information and account details
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <i class="fas fa-user-cog" style="font-size: 80px; color: rgba(102, 126, 234, 0.2);"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Form -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="assessment-card fade-in">
+                <div class="profile-header">
+                    <h4>
+                        <i class="fas fa-user-edit me-2"></i>
+                        Personal Information
+                    </h4>
+                    <!-- <a href="{% url 'User:user_profile' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Profile
+                    </a> -->
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="submit" value="">
+                    <!-- Form Fields -->
+                    <div class="form-section">
+                        <!-- Name Field -->
+                        <div class="form-group mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-user text-primary me-2"></i>
+                                Full Name
+                            </label>
+                            <input type="text" name="name" value="{{ user.user_name }}" class="form-control form-input"
+                                placeholder="Enter your full name" required>
+                            <div class="invalid-feedback">Please enter your name</div>
+                        </div>
+
+                        <!-- Email Field -->
+                        <div class="form-group mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-envelope text-primary me-2"></i>
+                                Email Address
+                            </label>
+                            <input type="email" name="email" value="{{ user.user_email }}"
+                                class="form-control form-input" placeholder="Enter your email address" required>
+                            <div class="invalid-feedback">Please enter a valid email address</div>
+                        </div>
+
+
+                        <!-- Bio Field (Optional) -->
+                        <div class="form-group mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-graduation-cap text-primary me-2"></i>
+                                Academic Background
+                            </label>
+                            <textarea name="academic" class="form-control form-input" rows="4"
+                                placeholder="Tell us a little about yourself">{{ user.user_academic|default:'' }}</textarea>
+                        </div>
+
+                    </div>
+                    <!-- Form Actions -->
+                    <div class="form-group mb-4">
+                        <div class="row">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <a href="{% url 'User:user_profile' %}" class="btn"
+                                    style="background-color: #667eea; color: white;">
+                                    <i class="fas fa-times me-2"></i>Cancel
+                                </a>
+                                <input type="submit" value="Save Changes" class="btn"
+                                    style="background-color: #667eea; color: white;">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>  
+
+            <!-- Tips Card -->
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Edit Profile Page Specific Styles */
+    .photo-upload-section {
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+
+    .current-photo {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .profile-preview {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .profile-preview-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .photo-upload-options {
+        padding: 15px;
+        background: white;
+        border-radius: 15px;
+        border: 2px dashed rgba(102, 126, 234, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .photo-upload-options:hover {
+        border-color: #667eea;
+        background: rgba(102, 126, 234, 0.02);
+    }
+
+    .form-section {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+    }
+
+    .form-input {
+        border: 2px solid rgba(102, 126, 234, 0.2);
+        border-radius: 15px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }
+
+    .form-input.is-invalid {
+        border-color: #dc3545;
+    }
+
+    .form-input.is-valid {
+        border-color: #28a745;
+    }
+
+    textarea.form-input {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    /* Form Actions */
+    .form-actions {
+        padding: 20px;
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 15px;
+        margin-top: 20px;
+    }
+
+    .btn-outline-secondary {
+        border: 2px solid #6c757d;
+        color: #6c757d;
+        padding: 12px;
+        border-radius: 30px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #6c757d;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    /* Tips Card */
+    .tips-card {
+        background: linear-gradient(135deg, #fff3cd 0%, #fff8e7 100%);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #ffeeba;
+    }
+
+    .tips-header {
+        background: rgba(255, 193, 7, 0.1);
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #ffeeba;
+    }
+
+    .tips-header i {
+        font-size: 1.5rem;
+    }
+
+    .tips-header h6 {
+        font-weight: 600;
+        color: #856404;
+    }
+
+    .tips-body {
+        padding: 20px;
+    }
+
+    .tips-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .tips-list li {
+        margin-bottom: 12px;
+        color: #856404;
+        display: flex;
+        align-items: center;
+    }
+
+    .tips-list li i {
+        font-size: 1rem;
+    }
+
+    /* Loading State */
+    /* .btn-primary.loading {
+        position: relative;
+        pointer-events: none;
+        opacity: 0.8;
+    } */
+    /* 
+    .btn-primary.loading i {
+        animation: spin 1s linear infinite;
+    } */
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .photo-upload-section .row {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .current-photo {
+            margin-bottom: 20px;
+        }
+
+        .form-actions .row {
+            flex-direction: column-reverse;
+            gap: 10px;
+        }
+    }
+</style>
+
+
+
+<!-- Alert message handling -->
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location.href = "{% url 'User:edit_profile' %}";
+</script>
+{% endif %}
+
+{% endblock %}

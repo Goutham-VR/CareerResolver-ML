@@ -1,0 +1,141 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4f7fb;
+    }
+
+    .mentor-container {
+        padding: 30px;
+    }
+
+    .mentor-title {
+        font-size: 26px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .mentor-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .mentor-table th {
+        background: #4CAF50;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .mentor-table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .mentor-table tr:hover {
+        background: #f9f9f9;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        color: white;
+    }
+
+    .active {
+        background: #2ecc71;
+    }
+
+    .blocked {
+        background: #e74c3c;
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        color: white;
+        transition: 0.3s;
+    }
+
+    .block-btn {
+        background: #e74c3c;
+    }
+
+    .unblock-btn {
+        background: #3498db;
+    }
+
+    .action-btn:hover {
+        opacity: 0.85;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 20px;
+        color: #777;
+    }
+</style>
+
+<div class="mentor-container">
+
+    <div class="mentor-title"> Manage Mentors</div>
+
+    <table class="mentor-table">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Experience</th>
+            <th>Specialization</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% if mentors %}
+            {% for mentor in mentors %}
+            <tr>
+                <td>{{ mentor.mentor_name }}</td>
+                <td>{{ mentor.mentor_email }}</td>
+                <td>{{ mentor.mentor_experience }}</td>
+                <td>{{ mentor.mentor_specialization }}</td>
+
+                <td>
+                    {% if mentor.mentor_status == "0" %}
+                        <span class="status-badge active">Active</span>
+                    {% else %}
+                        <span class="status-badge blocked">Blocked</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if mentor.mentor_status == "0" %}
+                        <a href="{% url 'Admin:blockMentor' mentor.id %}" class="action-btn block-btn">Block</a>
+                    {% else %}
+                        <a href="{% url 'Admin:unblockMentor' mentor.id %}" class="action-btn unblock-btn">Unblock</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6" class="no-data">🚫 No mentors available</td>
+            </tr>
+        {% endif %}
+
+    </table>
+
+</div>
+
+{% endblock %}

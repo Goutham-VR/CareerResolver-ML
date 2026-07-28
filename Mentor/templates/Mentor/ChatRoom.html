@@ -1,0 +1,41 @@
+<h2>Mentor Chat</h2>
+
+<div id="chat-box" style="height:400px; overflow-y:scroll; border:1px solid black;"></div>
+
+<input type="text" id="message-input">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+    const roomName = "{{ room_name }}";
+    const socket = new WebSocket(
+        'ws://' + window.location.host + '/ws/chat/' + roomName + '/'
+    );
+
+    const chatBox = document.getElementById("chat-box");
+
+    socket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+
+        if (data.type === "chat_history") {
+            data.messages.forEach(msg => {
+                chatBox.innerHTML += `<p><b>${msg.sender}:</b> ${msg.message} <small>${msg.time}</small></p>`;
+            });
+        }
+
+        if (data.type === "new_message") {
+            chatBox.innerHTML += `<p><b>${data.sender}:</b> ${data.message}</p>`;
+        }
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+    function sendMessage() {
+        const input = document.getElementById("message-input");
+
+        socket.send(JSON.stringify({
+            "message": input.value
+        }));
+
+        input.value = "";
+    }
+</script>

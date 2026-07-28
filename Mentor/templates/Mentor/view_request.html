@@ -1,0 +1,92 @@
+{% extends 'Mentor/Head.html' %}
+{% block content %}
+{% load static %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4 rounded-4">
+        <h3 class="mb-4 text-primary">📩 Mentorship Requests</h3>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>User</th>
+                        <th>Message</th>
+                        <th>Reply</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <!-- User Info -->
+                        <td class="fw-semibold">
+                            {{ i.user_id.user_name }}<br>
+                            <small class="text-muted">{{ i.user_id.user_email }}</small>
+                        </td>
+
+                        <!-- Message -->
+                        <td style="max-width:200px;">
+                            {{ i.request_message|truncatewords:10 }}
+                        </td>
+
+                        <!-- Reply -->
+                        <td>
+                            {% if i.request_reply %}
+                                {{ i.request_reply|truncatewords:8 }}
+                            {% else %}
+                                <span class="text-muted">No Reply</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Status -->
+                        <td>
+                            {% if i.request_status == "Pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% elif i.request_status == "Approved" %}
+                                <span class="badge bg-success">Approved</span>
+                            {% else %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Date -->
+                        <td>
+                            {{ i.request_date|date:"d M Y" }}<br>
+                            <small class="text-muted">{{ i.request_date|time:"H:i" }}</small>
+                        </td>
+
+                        <!-- Action -->
+                        <td>
+                            <a href="{% url 'Mentor:reply_request' i.id %}" 
+                               class="btn btn-primary btn-sm rounded-pill">
+                                ✍️ Respond
+                            </a>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No Requests Found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

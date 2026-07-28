@@ -1,0 +1,544 @@
+{% extends 'Guest/base.html' %}
+{% load static %}
+
+{% block title %}Login - CareerResolver{% endblock %}
+
+{% block meta_description %}Login to CareerResolver - Your AI-Powered Career Guidance Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Main container */
+    .login-container {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 450px;
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    /* Card design */
+    .login-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Header */
+    .brand {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .brand-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+        }
+    }
+
+    .brand-icon i {
+        font-size: 40px;
+        color: white;
+    }
+
+    .brand h2 {
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 5px;
+    }
+
+    .brand p {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* Form styles */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #555;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .input-group {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        z-index: 10;
+        transition: color 0.3s ease;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 15px 15px 15px 45px;
+        border: 2px solid #e0e0e0;
+        border-radius: 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-control:focus + .input-icon {
+        color: #667eea;
+    }
+
+    /* Password visibility toggle */
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #999;
+        transition: color 0.3s ease;
+        z-index: 10;
+    }
+
+    .password-toggle:hover {
+        color: #667eea;
+    }
+
+    /* Remember me & Forgot password */
+    .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #666;
+        cursor: pointer;
+    }
+
+    .remember-me input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #667eea;
+    }
+
+    .forgot-password {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .forgot-password:hover {
+        color: #764ba2;
+        text-decoration: underline;
+    }
+
+    /* Login button */
+    .btn-login {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 15px;
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-login:active {
+        transform: translateY(0);
+    }
+
+    .btn-login i {
+        margin-right: 8px;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-login:hover i {
+        transform: translateX(3px);
+    }
+
+    /* Loading state */
+    .btn-login.loading {
+        pointer-events: none;
+        opacity: 0.8;
+    }
+
+    .btn-login.loading i {
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Sign up link */
+    .signup-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #666;
+    }
+
+    .signup-link a {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .signup-link a:hover {
+        color: #764ba2;
+        text-decoration: underline;
+    }
+
+    /* Back to home */
+    .back-home {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .back-home a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+    }
+
+    .back-home a:hover {
+        color: white;
+    }
+
+    .back-home i {
+        margin-right: 5px;
+    }
+
+    /* Alert message */
+    .alert-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .custom-alert {
+        background: white;
+        border-radius: 15px;
+        padding: 15px 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-left: 5px solid #667eea;
+    }
+
+    .custom-alert i {
+        font-size: 24px;
+        color: #667eea;
+    }
+
+    .custom-alert .message {
+        color: #333;
+        font-weight: 500;
+    }
+
+    .custom-alert .close-alert {
+        cursor: pointer;
+        color: #999;
+        transition: color 0.3s ease;
+    }
+
+    .custom-alert .close-alert:hover {
+        color: #333;
+    }
+
+    @keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .login-container {
+            padding: 10px;
+        }
+
+        .login-card {
+            padding: 30px 20px;
+        }
+
+        .brand-icon {
+            width: 60px;
+            height: 60px;
+        }
+
+        .brand-icon i {
+            font-size: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Alert container for messages -->
+{% if message %}
+<div class="alert-container" id="alertContainer">
+    <div class="custom-alert">
+        <i class="fas fa-info-circle"></i>
+        <span class="message">{{ message }}</span>
+        <i class="fas fa-times close-alert" onclick="closeAlert()"></i>
+    </div>
+</div>
+{% endif %}
+
+<!-- Main login container -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="login-container">
+                <div class="login-card">
+                    <!-- Brand -->
+                    <div class="brand">
+                        <div class="brand-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>Welcome Back!</h2>
+                        <p>Login to continue your career journey</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form action="" method="post" id="loginForm">
+                        {% csrf_token %}
+
+                        <!-- Email Field -->
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="Enter your password" required>
+                                <i class="fas fa-eye password-toggle" id="togglePassword"
+                                    onclick="togglePasswordVisibility()"></i>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" name="remember"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button type="submit" class="btn-login" onclick="addLoadingAnimation(this)">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login
+                        </button>
+
+                        <!-- Sign Up Link -->
+                        <div class="signup-link">
+                            Don't have an account? <a href="{% url 'Guest:Signup' %}">Sign up now</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Back to Home -->
+                <div class="back-home">
+                    <a href="{% url 'Guest:index' %}">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Toggle password visibility
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('togglePassword');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    }
+
+    // Add loading animation to button
+    function addLoadingAnimation(button) {
+        button.classList.add('loading');
+        const icon = button.querySelector('i');
+        if (icon) {
+            icon.classList.remove('fa-sign-in-alt');
+            icon.classList.add('fa-spinner');
+        }
+    }
+
+    // Close alert message
+    function closeAlert() {
+        const alertContainer = document.getElementById('alertContainer');
+        if (alertContainer) {
+            alertContainer.style.animation = 'slideOut 0.5s ease-out';
+            setTimeout(() => {
+                alertContainer.remove();
+            }, 500);
+        }
+    }
+
+    // Auto-close alert after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        if (document.getElementById('alertContainer')) {
+            setTimeout(() => {
+                closeAlert();
+            }, 5000);
+        }
+    });
+
+    // Form validation
+    document.getElementById('loginForm')?.addEventListener('submit', function (e) {
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+
+        if (!email.value || !password.value) {
+            e.preventDefault();
+            alert('Please fill in all fields');
+            return;
+        }
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value)) {
+            e.preventDefault();
+            alert('Please enter a valid email address');
+            return;
+        }
+    });
+
+    // Add floating label effect
+    const inputs = document.querySelectorAll('.form-control');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function () {
+            this.parentElement.querySelector('.input-icon').style.color = '#667eea';
+        });
+
+        input.addEventListener('blur', function () {
+            if (!this.value) {
+                this.parentElement.querySelector('.input-icon').style.color = '#999';
+            }
+        });
+    });
+
+    // Handle message redirect
+    {% if message %}
+    console.log("Message: {{ message|escapejs }}");
+    setTimeout(function () {
+        // Only redirect if it's a success message
+        {% if 'success' in message|lower %}
+        window.location.href = "{% url 'Guest:Login' %}";
+        {% endif %}
+    }, 3000);
+    {% endif %}
+</script>
+{% endblock %}

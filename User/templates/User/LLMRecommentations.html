@@ -1,0 +1,19 @@
+<h2>Career Recommendations</h2>
+
+<table border="1">
+    <tr>
+        <th>Career</th>
+        <th>Reason</th>
+        <th>Skills</th>
+        <th>Future Scope</th>
+    </tr>
+
+    {% for c in result %}
+    <tr>
+        <td>{{ c.career }}</td>
+        <td>{{ c.reason }}</td>
+        <td>{{ c.skills }}</td>
+        <td>{{ c.future_scope }}</td>
+    </tr>
+    {% endfor %}
+</table>

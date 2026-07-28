@@ -1,0 +1,446 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard · Admin Management</title>
+    <!-- Font Awesome 6 (cyber icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* subtle grid overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(#1a2640 1px, transparent 1px),
+                linear-gradient(90deg, #1a2640 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* page header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .title-section h1 {
+            font-weight: 500;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #e8f0ff, #aac3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .title-section .badge {
+            background: #18233c;
+            padding: 4px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            border: 1px solid #3f5b8c;
+            display: inline-block;
+            margin-top: 6px;
+            color: #b5d0ff;
+        }
+
+        /* stats row */
+        .stats-row {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-pill {
+            background: #0f172bd0;
+            border: 1px solid #2c3f64;
+            border-radius: 40px;
+            padding: 10px 24px;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+        }
+
+        .stat-pill i {
+            color: #1fc7d4;
+        }
+
+        /* two column layout for form and list */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        /* form card */
+        .form-card {
+            background: #0c1320e8;
+            backdrop-filter: blur(8px);
+            border: 1px solid #293956;
+            border-radius: 32px;
+            padding: 32px 30px;
+            box-shadow: 0 30px 50px -20px #000000e0, 0 0 0 1px #1e3458 inset;
+            height: fit-content;
+        }
+
+        .form-card h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d0e4ff;
+            border-bottom: 1px solid #2e4060;
+            padding-bottom: 18px;
+        }
+
+        .form-card h2 i {
+            color: #2fc7d4;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #b1c6f0;
+            margin-bottom: 8px;
+        }
+
+        label i {
+            color: #2fc7d4;
+            font-size: 0.9rem;
+            width: 18px;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #0e1a2b;
+            border: 1px solid #314b74;
+            border-radius: 48px;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            color: #f0f6ff;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 4px 12px #00000060, 0 0 0 1px #1e3a66;
+        }
+
+        .input-field:focus {
+            border-color: #1fc7d4;
+            box-shadow: 0 0 18px #1fc7d480, inset 0 2px 8px #000000;
+        }
+
+        .input-field::placeholder {
+            color: #50668b;
+            font-weight: 300;
+        }
+
+        .password-hint {
+            font-size: 0.65rem;
+            color: #6f8bc0;
+            margin-top: 6px;
+            padding-left: 16px;
+        }
+
+        .submit-btn {
+            background: #132136;
+            border: 1px solid #2fc7d4;
+            color: #dcf0ff;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 16px #00000070, 0 0 12px #1fc7d470;
+            width: 100%;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .submit-btn i {
+            color: #1fc7d4;
+        }
+
+        .submit-btn:hover {
+            background: #1d314f;
+            border-color: #5ad9e6;
+            box-shadow: 0 8px 22px #1fc7d4a0;
+        }
+
+        /* table wrapper for admin list */
+        .table-wrapper {
+            background: #0c1320e8;
+            backdrop-filter: blur(6px);
+            border: 1px solid #293956;
+            border-radius: 28px;
+            padding: 4px 6px 10px 6px;
+            box-shadow: 0 30px 50px -20px #000000e0, 0 0 0 1px #1e3458 inset;
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+        }
+
+        .table-header h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #c8ddff;
+        }
+
+        .table-header i {
+            color: #4fc7d4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+            font-size: 0.9rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 16px;
+            color: #98b1e6;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 0.7rem;
+            background: #0a1020;
+            border-bottom: 2px solid #2c4066;
+        }
+
+        td {
+            padding: 16px 16px;
+            border-bottom: 1px solid #1e2b44;
+            color: #d3e2ff;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .slno-badge {
+            background: #1f2c48;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        .email-cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .email-cell i {
+            color: #5575b0;
+        }
+
+        .password-mask {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            background: #1b2741;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .footer-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .back-link {
+            background: transparent;
+            border: 1px solid #4b608b;
+            color: #b6ceff;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .back-link i {
+            color: #8ba4e0;
+        }
+
+        .back-link:hover {
+            background: #1b2943;
+            border-color: #7895d0;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            text-align: right;
+            font-size: 0.7rem;
+            color: #53678b;
+            border-top: 1px dashed #253a5a;
+            padding-top: 20px;
+        }
+
+        .empty-row td {
+            text-align: center;
+            padding: 40px;
+            color: #9bb2e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- page header -->
+        <div class="page-header">
+            <div class="title-section">
+                <h1><i class="fas fa-user-cog" style="margin-right: 12px;"></i>Admin Management</h1>
+                <div class="badge"><i class="fas fa-shield-halos"></i> PRIVILEGED ACCESS · ROOT ADMIN</div>
+            </div>
+        </div>
+
+        <!-- stats row -->
+        <div class="stats-row">
+            <div class="stat-pill"><i class="fas fa-users-cog"></i> total admins: {{ admin|length }}</div>
+            <div class="stat-pill"><i class="fas fa-shield-alt"></i> active sessions: {{ admin|length }}</div>
+        </div>
+
+        <!-- two column content grid -->
+        <div class="content-grid">
+            <!-- left: registration form -->
+            <div class="form-card">
+                <h2><i class="fas fa-user-plus"></i> Register New Admin</h2>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="txt_nme"><i class="fas fa-user-tie"></i> FULL NAME</label>
+                        <input type="text" id="txt_nme" name="txt_nme" required class="input-field" 
+                               pattern="^[A-Z]+[a-zA-Z ]*$" 
+                               title="Name Allows Only Alphabets, Spaces and First Letter Must Be Capital Letter"
+                               placeholder="e.g., John Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="txt_eml"><i class="fas fa-envelope"></i> EMAIL ADDRESS</label>
+                        <input type="email" id="txt_eml" name="txt_eml" required class="input-field" 
+                               placeholder="admin@cyberguard.local">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> PASSWORD</label>
+                        <input type="password" id="password" name="txt_password" required class="input-field"
+                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" 
+                               title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+                               placeholder="••••••••••••">
+                        <div class="password-hint"><i class="fas fa-info-circle"></i> Min 8 chars, 1 uppercase, 1 number</div>
+                    </div>
+
+                    <button type="submit" name="btn_submit" class="submit-btn"><i class="fas fa-plus-circle"></i> Create Admin</button>
+                </form>
+            </div>
+
+            <!-- right: existing admins list -->
+            <div class="table-wrapper">
+                <div class="table-header">
+                    <h3><i class="fas fa-list"></i> Existing Administrators</h3>
+                    <span class="stat-pill" style="padding: 5px 16px;">{{ admin|length }} records</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>slno</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Password</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in admin %}
+                        <tr>
+                            <td><span class="slno-badge">#{{ forloop.counter }}</span></td>
+                            <td><i class="fas fa-user-shield" style="margin-right: 6px; color: #5b8cff;"></i>{{ i.admin_name }}</td>
+                            <td><div class="email-cell"><i class="fas fa-envelope"></i>{{ i.admin_email }}</div></td>
+                            <td><span class="password-mask"><i class="fas fa-key" style="margin-right: 5px;"></i>{{ i.admin_password }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr class="empty-row">
+                            <td colspan="4">
+                                <i class="fas fa-user-slash" style="font-size: 2rem; margin-bottom: 10px;"></i><br>
+                                No administrators found
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- footer actions -->
+        <div class="footer-actions">
+            <a href="{% url 'Admin:Dashboard' %}" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-shield"></i> secure admin registration · all actions logged
+        </div>
+    </div>
+
+    {% if msg %}
+    <script>
+        alert("{{ msg|escapejs }}");
+        window.location = "{% url 'Admin:Register' %}";
+    </script>
+    {% endif %}
+</body>
+</html>
+{% endblock content %}

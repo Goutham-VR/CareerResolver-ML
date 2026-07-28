@@ -1,0 +1,140 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef2f7, #d9e4f5);
+    }
+
+    .mentor-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+    }
+
+    .mentor-card {
+        width: 420px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .mentor-title {
+        text-align: center;
+        font-size: 26px;
+        font-weight: 600;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .form-input:focus {
+        border-color: #4CAF50;
+        outline: none;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #4CAF50, #2ecc71);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .success-msg {
+        text-align: center;
+        color: green;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="mentor-container">
+    <div class="mentor-card">
+
+        <div class="mentor-title">Mentor Registration</div>
+
+        {% if msg %}
+        <div class="success-msg">{{ msg }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="txt_name" class="form-input" title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z][a-z]+( [A-Z][a-z]+)*$" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" name="mentor_email" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Contact</label>
+                <input type="text" name="mentor_contact" class="form-input" title="Contact Number Must Be 10 Digits and Only Numbers Allowed" pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Experience</label>
+                <input type="number" name="mentor_experience" class="form-input" required title="Experience Must Be In Numbers" pattern="[0-9]*" placeholder="e.g. 5 years">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Specialization</label>
+                <input type="text" name="mentor_specialization" class="form-input" required  placeholder="e.g. Data Science">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" name="txt_password"  class="form-input" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Register</button>
+
+        </form>
+
+    </div>
+</div>
+
+{% if message %}
+<script>
+    alert("{{message}}");
+    window.location = "{% url 'Admin:AddMentor' %}";
+</script>
+{% endif %}
+
+{% endblock %}

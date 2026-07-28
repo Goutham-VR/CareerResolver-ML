@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Request Mentorship</h1>
+    To :Mentor {{ mentor.mentor_name }}
+    <br>
+    From : {{ user.user_name }}
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="request_message">Request Message</label>
+        <textarea name="request_message" id="request_message" cols="30" rows="10"></textarea>
+        <input type="submit" value="Send">
+    </form>
+    {% if msg %}
+    <script>
+        alert("{{ msg }}");
+        window.location.href = "{% url 'User:MentorList' %}";
+    </script>
+    {% endif %}
+</body>
+
+</html>

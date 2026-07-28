@@ -1,0 +1,169 @@
+{% extends 'Admin/Head.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4f7fb;
+    }
+
+    .district-container {
+        padding: 30px;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 25px;
+    }
+
+    .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .form-input:focus {
+        border-color: #3498db;
+        outline: none;
+        box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #3498db;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #2980b9;
+    }
+
+    .district-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .district-table th {
+        background: #3498db;
+        color: white;
+        padding: 10px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .district-table td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+
+    .district-table tr:hover {
+        background: #f9f9f9;
+    }
+
+    .delete-btn {
+        padding: 5px 10px;
+        background: #e74c3c;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .delete-btn:hover {
+        opacity: 0.85;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 15px;
+        color: #777;
+    }
+
+    @media(max-width: 768px) {
+        .district-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="district-container">
+
+    <!-- Add District Form -->
+    <div class="card">
+        <div class="card-title">📍 Add District</div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <input type="text" name="district_name" placeholder="Enter District Name" class="form-input" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Add District</button>
+        </form>
+    </div>
+
+    <!-- District List -->
+    <div class="card">
+        <div class="card-title">📋 District List</div>
+
+        <table class="district-table">
+            <tr>
+                <th>ID</th>
+                <th>District Name</th>
+                <th>Action</th>
+            </tr>
+
+            {% if districts %}
+                {% for district in districts %}
+                <tr>
+                    <td>{{ district.id }}</td>
+                    <td>{{ district.district_name }}</td>
+                    <td>
+                        <a href="{% url 'Admin:deleteDistrict' district.id %}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="no-data">🚫 No districts added</td>
+                </tr>
+            {% endif %}
+        </table>
+    </div>
+
+</div>
+
+{% if message %}
+<script>
+    alert("{{ message }}");
+    window.location.href = "{% url 'Admin:District' %}";
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,556 @@
+{% extends 'User/Head.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <!-- Profile Header -->
+    <div class="welcome-card slide-in-up">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="welcome-title">
+                    <i class="fas fa-user-circle me-3"></i>My Profile
+                </h1>
+                <p class="text-muted">
+                    Manage your personal information and account settings
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <i class="fas fa-id-card" style="font-size: 80px; color: rgba(102, 126, 234, 0.2);"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <!-- Profile Image Card -->
+            <div class="assessment-card fade-in text-center">
+                <div class="profile-image-wrapper mb-4">
+                    {% if user.user_photo %}
+                    <img src="{{ user.user_photo.url }}" alt="{{ user.user_name }}" class="profile-image">
+                    {% else %}
+                    <div class="profile-image-placeholder">
+                        <i class="fas fa-user fa-4x"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <h3 class="fw-bold mb-2">{{ user.user_name }}</h3>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-graduation-cap me-2"></i>{{ user.user_academic }}
+                </p>
+                <div class="profile-stats">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="stat-mini-card">
+                                <i class="fas fa-clipboard-check text-primary"></i>
+                                <span class="fw-bold">{{ assessmentcount|default:0 }}</span>
+                                <small>Assessments</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-mini-card">
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="fw-bold">{{ recommendations_count|default:0 }}</span>
+                                <small>Request Sent</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <!-- Profile Details Card -->
+            <div class="assessment-card fade-in" style="animation-delay: 0.2s;">
+                <div class="profile-header">
+                    <h4>
+                        <i class="fas fa-info-circle me-2"></i>
+                        Personal Information
+                    </h4>
+                    <a href="{% url 'User:edit_profile' %}" class="btn btn-primary">
+                        <i class="fas fa-edit me-2"></i>Edit Profile
+                    </a>
+                     <a href="{% url 'User:update_password' %}" class="btn btn-primary">
+                        <i class="fas fa-edit me-2"></i>Update Password
+                    </a>
+                </div>
+
+                <div class="profile-details">
+                    <!-- Name -->
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="fas fa-user text-primary"></i>
+                            <span>Full Name</span>
+                        </div>
+                        <div class="detail-value">
+                            {{ user.user_name }}
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <span>Email Address</span>
+                        </div>
+                        <div class="detail-value">
+                            {{ user.user_email }}
+                            {% if user.email_verified %}
+                            <span class="verified-badge">
+                                <i class="fas fa-check-circle"></i> Verified
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Academic Background -->
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="fas fa-graduation-cap text-primary"></i>
+                            <span>Academic Background</span>
+                        </div>
+                        <div class="detail-value">
+                            {{ user.user_academic }}
+                        </div>
+                    </div>
+
+                    <!-- Phone (if available) -->
+                    {% if user.user_phone %}
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="fas fa-phone text-primary"></i>
+                            <span>Phone Number</span>
+                        </div>
+                        <div class="detail-value">
+                            {{ user.user_phone }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Location (if available) -->
+                    {% if user.user_location %}
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            <span>Location</span>
+                        </div>
+                        <div class="detail-value">
+                            {{ user.user_location }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Member Since -->
+                    <div class="detail-row">
+                        <div class="detail-label">
+                            <i class="fas fa-calendar-alt text-primary"></i>
+                            <span>Member Since</span>
+                        </div>
+                        <div class="detail-value">
+                            {{ user.user_created_at|date:"F d, Y" }}
+                        </div>
+                    </div>
+                </div>
+                
+
+
+
+                
+            </div>
+
+            <!-- Recent Activity Card -->
+           
+        </div>
+        <br>
+        <h4>Recommended Careers</h4>
+        <div>
+            {% for item in user.user_recommended_career %}
+<div class="card mb-3 p-3">
+    <h5>{{ item.career }}</h5>
+    <p>{{ item.reason }}</p>
+
+    <strong>Skills:</strong>
+    {% for skill in item.skills %}
+        <span class="badge bg-secondary">{{ skill }}</span>
+        <br>
+    {% endfor %}
+
+    <div class="mt-2">
+        <strong>Salary:</strong>
+        {{ item.salary_min }} - {{ item.salary_max }}
+    </div>
+</div>
+{% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-key me-2"></i>Change Password
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{% url 'User:update_password' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" class="form-control" name="current_password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-control" name="new_password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control" name="confirm_password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Profile Page Specific Styles */
+    .profile-image-wrapper {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .profile-image-placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+    }
+
+    .stat-mini-card {
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 15px;
+        padding: 15px 10px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .stat-mini-card:hover {
+        transform: translateY(-3px);
+        background: rgba(102, 126, 234, 0.2);
+    }
+
+    .stat-mini-card i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .stat-mini-card span {
+        display: block;
+        font-size: 1.2rem;
+        color: #333;
+    }
+
+    .stat-mini-card small {
+        color: #666;
+        font-size: 0.8rem;
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .profile-header h4 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+
+    .profile-header h4 i {
+        color: #667eea;
+    }
+
+    .profile-details {
+        background: rgba(102, 126, 234, 0.05);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .detail-row {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        width: 200px;
+        font-weight: 500;
+        color: #666;
+    }
+
+    .detail-label i {
+        width: 25px;
+        margin-right: 10px;
+    }
+
+    .detail-value {
+        flex: 1;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .verified-badge {
+        background: #10b981;
+        color: white;
+        font-size: 0.8rem;
+        padding: 3px 10px;
+        border-radius: 20px;
+        margin-left: 10px;
+    }
+
+    .verified-badge i {
+        font-size: 0.7rem;
+        margin-right: 3px;
+    }
+
+    .profile-actions {
+        padding: 20px;
+        background: rgba(102, 126, 234, 0.02);
+        border-radius: 15px;
+    }
+
+    .profile-actions h5 {
+        color: #333;
+        font-weight: 600;
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        background: white;
+        border-radius: 12px;
+        color: #333;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .action-btn:hover {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .action-btn i {
+        font-size: 1.2rem;
+        color: #667eea;
+        transition: all 0.3s ease;
+    }
+
+    .action-btn:hover i {
+        color: white;
+    }
+
+    .activity-timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .activity-timeline::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        opacity: 0.3;
+    }
+
+    .activity-item {
+        position: relative;
+        margin-bottom: 25px;
+        display: flex;
+        gap: 20px;
+    }
+
+    .activity-icon {
+        position: absolute;
+        left: -30px;
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #667eea;
+        z-index: 1;
+    }
+
+    .activity-icon i {
+        color: #667eea;
+        font-size: 1rem;
+    }
+
+    .activity-content {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 15px 20px;
+        border-radius: 15px;
+        margin-left: 20px;
+    }
+
+    .activity-content p {
+        margin-bottom: 5px;
+    }
+
+    /* Modal Styles */
+    .modal-content {
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px 20px 0 0;
+        padding: 20px;
+    }
+
+    .modal-header .btn-close {
+        filter: brightness(0) invert(1);
+    }
+
+    .modal-body {
+        padding: 30px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 15px;
+        border: 2px solid rgba(102, 126, 234, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .detail-row {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-label {
+            width: 100%;
+        }
+
+        .action-buttons {
+            grid-template-columns: 1fr;
+        }
+
+        .activity-timeline {
+            padding-left: 20px;
+        }
+
+        .activity-icon {
+            left: -20px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .activity-content {
+            margin-left: 15px;
+        }
+    }
+</style>
+
+<script>
+    // Add animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.profile-image-wrapper, .stat-mini-card, .action-btn').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    });
+
+    // Password match validation
+    document.querySelector('form[action*="change_password"]')?.addEventListener('submit', function(e) {
+        const newPass = this.querySelector('[name="new_password"]').value;
+        const confirmPass = this.querySelector('[name="confirm_password"]').value;
+        
+        if (newPass !== confirmPass) {
+            e.preventDefault();
+            alert('New passwords do not match!');
+        }
+    });
+</script>
+
+{% endblock %}

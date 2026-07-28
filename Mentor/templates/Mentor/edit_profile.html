@@ -1,0 +1,29 @@
+{% extends 'Mentor/Head.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h3>✏ Edit Profile</h3>
+        <hr>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Name</label>
+            <input type="text" name="name" value="{{ mentor.mentor_name }}" class="form-control mb-3">
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ mentor.mentor_email }}" class="form-control mb-3">
+
+            <label>Experience (Years)</label>
+            <input type="number" name="experience" value="{{ mentor.mentor_experience }}" class="form-control mb-3">
+
+            <label>Specialization</label>
+            <input type="text" name="specialization" value="{{ mentor.mentor_specialization }}" class="form-control mb-3">
+
+            <button type="submit" class="btn btn-success">Update Profile</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

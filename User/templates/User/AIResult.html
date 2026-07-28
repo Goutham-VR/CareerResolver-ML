@@ -1,0 +1,18 @@
+{% extends 'User/Head.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>AI Predicted Career</h2>
+
+    <div class="alert alert-success mt-4">
+        <h3>{{ result }}</h3>
+    </div>
+
+    <a href="{% url 'User:career_recommendations' %}" class="btn btn-primary">
+        View Career Details
+    </a>
+
+    <a href="{% url 'User:career_assessment' %}" class="btn btn-secondary">
+        Take Test Again
+    </a>
+</div>
+{% endblock content %}
